@@ -1,0 +1,78 @@
+---
+layout: default
+title: "Проповеди"
+description: "Проповеди церкви ЕХБ «Преображение»"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Проповеди</h1>
+    <p>Записи проповедей наших служений</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sermons-controls">
+      <input type="text" id="sermon-search" class="sermon-search" placeholder="Поиск по названию, проповеднику или теме...">
+      <select id="sermon-year" class="sermon-filter">
+        <option value="">Все годы</option>
+      </select>
+    </div>
+
+    <div class="sermons-list" id="sermons-list">
+      {% assign sermons_sorted = site.data.sermons | sort: "date" | reverse %}
+      {% for sermon in sermons_sorted %}
+      <article class="sermon-item" data-year="{{ sermon.date | slice: 0, 4 }}" data-search="{{ sermon.title | downcase }} {{ sermon.speaker | downcase }} {{ sermon.description | downcase }}">
+        <div class="sermon-date">
+          <span class="sermon-day">{{ sermon.date | slice: 8, 2 }}</span>
+          <span class="sermon-month">{% assign m = sermon.date | slice: 5, 2 %}{% case m %}{% when "01" %}янв{% when "02" %}фев{% when "03" %}мар{% when "04" %}апр{% when "05" %}май{% when "06" %}июн{% when "07" %}июл{% when "08" %}авг{% when "09" %}сен{% when "10" %}окт{% when "11" %}ноя{% when "12" %}дек{% endcase %}</span>
+          <span class="sermon-year">{{ sermon.date | slice: 0, 4 }}</span>
+        </div>
+        <div class="sermon-content">
+          <h3>{{ sermon.title }}</h3>
+          <p class="sermon-speaker">{{ sermon.speaker }}</p>
+          {% if sermon.description %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="sermons-empty" id="sermons-empty" style="display:none;">Ничего не найдено</p>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const search = document.getElementById('sermon-search');
+  const yearFilter = document.getElementById('sermon-year');
+  const items = document.querySelectorAll('.sermon-item');
+  const empty = document.getElementById('sermons-empty');
+
+  // Populate year filter
+  const years = new Set();
+  items.forEach(item => years.add(item.dataset.year));
+  [...years].sort().reverse().forEach(year => {
+    const opt = document.createElement('option');
+    opt.value = year;
+    opt.textContent = year;
+    yearFilter.appendChild(opt);
+  });
+
+  function filterSermons() {
+    const query = search.value.toLowerCase();
+    const year = yearFilter.value;
+    let visible = 0;
+    items.forEach(item => {
+      const matchSearch = !query || item.dataset.search.includes(query);
+      const matchYear = !year || item.dataset.year === year;
+      const show = matchSearch && matchYear;
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    empty.style.display = visible === 0 ? '' : 'none';
+  }
+
+  search.addEventListener('input', filterSermons);
+  yearFilter.addEventListener('change', filterSermons);
+});
+</script>

@@ -1,0 +1,26 @@
+title: "Церковь ЕХБ «Преображение»"
+description: "Евангельская церковь в Санкт-Петербурге"
+url: "https://spbchurch.ru"
+baseurl: ""
+
+timezone: Europe/Moscow
+lang: ru
+
+collections:
+  sermons:
+    output: false
+    sort_by: date
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

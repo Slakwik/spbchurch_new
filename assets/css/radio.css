@@ -356,18 +356,52 @@ a:hover {
   font-size: 0.9em;
 }
 
-/* === Radio Footer override === */
-.radio-body .site-footer {
+/* === Footer === */
+.site-footer {
   background: rgba(15, 23, 42, 0.8);
+  color: rgba(255,255,255,0.8);
+  padding: 60px 0 30px;
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 
-.radio-body .site-footer .footer-col a {
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col h4 {
+  color: var(--radio-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.footer-col p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--radio-text-dim);
+}
+
+.footer-col a {
   color: var(--radio-accent-light);
 }
 
-.radio-body .site-footer .footer-col a:hover {
+.footer-col a:hover {
   color: var(--radio-text);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.footer-reg {
+  margin-top: 4px;
 }
 
 /* === Mobile === */
@@ -424,5 +458,10 @@ a:hover {
 
   .radio-hero {
     padding: 100px 0 40px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }

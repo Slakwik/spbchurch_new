@@ -784,6 +784,44 @@ img {
   }
 }
 
+/* === Easter Page === */
+.page-hero--easter {
+  background: linear-gradient(135deg, #2d1b4e 0%, #1a365d 100%);
+}
+
+.easter-cta {
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0f2744 100%);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  margin-top: 48px;
+}
+
+.easter-cta h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.easter-cta p {
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.easter-cta-info {
+  margin: 24px 0;
+}
+
+.easter-cta-info p {
+  margin-bottom: 4px;
+  opacity: 1;
+}
+
+.easter-cta .btn-primary {
+  margin-top: 12px;
+}
+
 /* === Animations === */
 @keyframes fadeInUp {
   from {

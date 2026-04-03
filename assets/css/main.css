@@ -815,11 +815,12 @@ img {
 }
 
 .event-item--highlight .event-time {
-  color: var(--color-accent-light);
+  color: rgba(255,255,255,0.8);
 }
 
 .event-item--highlight h3 {
-  color: var(--color-white);
+  color: #c41e3a;
+  font-weight: 700;
 }
 
 .event-item--accent {

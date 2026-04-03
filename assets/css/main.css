@@ -818,7 +818,7 @@ img {
   color: rgba(255,255,255,0.8);
 }
 
-.event-item--highlight h3 {
+.event-item--highlight .event-info h3 {
   color: #c41e3a;
   font-weight: 700;
 }

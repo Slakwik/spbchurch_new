@@ -784,6 +784,115 @@ img {
   }
 }
 
+/* === Events === */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.event-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.event-item--highlight {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.event-item--highlight .event-time {
+  color: var(--color-accent-light);
+}
+
+.event-item--highlight h3 {
+  color: var(--color-white);
+}
+
+.event-item--accent {
+  border-left: 4px solid var(--color-accent);
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  text-align: center;
+}
+
+.event-day {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.event-item--highlight .event-day {
+  color: var(--color-white);
+}
+
+.event-month {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  text-transform: lowercase;
+}
+
+.event-item--highlight .event-month {
+  color: rgba(255,255,255,0.7);
+}
+
+.event-info {
+  flex: 1;
+}
+
+.event-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.event-info h3 {
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .event-item {
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .event-date {
+    min-width: 60px;
+  }
+
+  .event-day {
+    font-size: 1.8rem;
+  }
+
+  .event-info h3 {
+    font-size: 1rem;
+  }
+}
+
 /* === Easter Page === */
 .page-hero--easter {
   background: linear-gradient(135deg, #2d1b4e 0%, #1a365d 100%);

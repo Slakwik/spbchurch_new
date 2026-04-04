@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Трансляции богослужений"
+description: "Записи прямых трансляций богослужений церкви ЕХБ «Преображение»"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Трансляции богослужений</h1>
+    <p>Записи прямых эфиров наших служений</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="video-grid">
+      {% assign streams_sorted = site.data.streams | sort: "date" | reverse %}
+      {% for stream in streams_sorted %}
+      <a href="{{ stream.url }}" target="_blank" class="video-card">
+        <div class="video-card-play">
+          <svg viewBox="0 0 24 24" width="40" height="40"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+        </div>
+        <div class="video-card-info">
+          <h3>{{ stream.title }}</h3>
+          <div class="video-card-meta">
+            <span>{{ stream.date | slice: 8, 2 }}.{{ stream.date | slice: 5, 2 }}.{{ stream.date | slice: 0, 4 }}</span>
+            <span>{{ stream.duration }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="https://rutube.ru/plst/33088" target="_blank" class="btn btn-primary">Все трансляции на Rutube</a>
+    </div>
+
+  </div>
+</section>

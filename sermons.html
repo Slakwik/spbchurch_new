@@ -32,7 +32,20 @@ description: "Проповеди церкви ЕХБ «Преображение�
         <div class="sermon-content">
           <h3>{{ sermon.title }}</h3>
           <p class="sermon-speaker">{{ sermon.speaker }}</p>
-          {% if sermon.description %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
+          {% if sermon.description != "" %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
+          {% if sermon.duration %}<span class="sermon-duration">{{ sermon.duration }}</span>{% endif %}
+          <div class="sermon-audio">
+            <button class="sermon-play-btn" data-src="{{ sermon.audio }}" aria-label="Воспроизвести">
+              <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" style="display:none"><rect x="5" y="3" width="4" height="18" fill="currentColor"/><rect x="15" y="3" width="4" height="18" fill="currentColor"/></svg>
+            </button>
+            <div class="sermon-progress">
+              <div class="sermon-progress-bar"></div>
+            </div>
+            <a href="{{ sermon.audio }}" class="sermon-download" download title="Скачать">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 16l-5-5h3V4h4v7h3l-5 5z" fill="currentColor"/><path d="M5 18h14v2H5z" fill="currentColor"/></svg>
+            </a>
+          </div>
         </div>
       </article>
       {% endfor %}
@@ -43,29 +56,29 @@ description: "Проповеди церкви ЕХБ «Преображение�
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const search = document.getElementById('sermon-search');
-  const yearFilter = document.getElementById('sermon-year');
-  const items = document.querySelectorAll('.sermon-item');
-  const empty = document.getElementById('sermons-empty');
+  var search = document.getElementById('sermon-search');
+  var yearFilter = document.getElementById('sermon-year');
+  var items = document.querySelectorAll('.sermon-item');
+  var empty = document.getElementById('sermons-empty');
 
   // Populate year filter
-  const years = new Set();
-  items.forEach(item => years.add(item.dataset.year));
-  [...years].sort().reverse().forEach(year => {
-    const opt = document.createElement('option');
+  var years = new Set();
+  items.forEach(function(item) { years.add(item.dataset.year); });
+  Array.from(years).sort().reverse().forEach(function(year) {
+    var opt = document.createElement('option');
     opt.value = year;
     opt.textContent = year;
     yearFilter.appendChild(opt);
   });
 
   function filterSermons() {
-    const query = search.value.toLowerCase();
-    const year = yearFilter.value;
-    let visible = 0;
-    items.forEach(item => {
-      const matchSearch = !query || item.dataset.search.includes(query);
-      const matchYear = !year || item.dataset.year === year;
-      const show = matchSearch && matchYear;
+    var query = search.value.toLowerCase();
+    var year = yearFilter.value;
+    var visible = 0;
+    items.forEach(function(item) {
+      var matchSearch = !query || item.dataset.search.includes(query);
+      var matchYear = !year || item.dataset.year === year;
+      var show = matchSearch && matchYear;
       item.style.display = show ? '' : 'none';
       if (show) visible++;
     });
@@ -74,5 +87,69 @@ document.addEventListener('DOMContentLoaded', function() {
 
   search.addEventListener('input', filterSermons);
   yearFilter.addEventListener('change', filterSermons);
+
+  // Audio player
+  var currentAudio = null;
+  var currentBtn = null;
+
+  document.querySelectorAll('.sermon-play-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var src = this.dataset.src;
+      var iconPlay = this.querySelector('.icon-play');
+      var iconPause = this.querySelector('.icon-pause');
+      var progressBar = this.parentElement.querySelector('.sermon-progress-bar');
+
+      // If clicking the same button that's playing — pause
+      if (currentBtn === this && currentAudio && !currentAudio.paused) {
+        currentAudio.pause();
+        iconPlay.style.display = '';
+        iconPause.style.display = 'none';
+        return;
+      }
+
+      // Stop previous
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        if (currentBtn) {
+          currentBtn.querySelector('.icon-play').style.display = '';
+          currentBtn.querySelector('.icon-pause').style.display = 'none';
+          currentBtn.parentElement.querySelector('.sermon-progress-bar').style.width = '0%';
+        }
+      }
+
+      // Play new
+      currentAudio = new Audio(src);
+      currentBtn = this;
+      currentAudio.play();
+      iconPlay.style.display = 'none';
+      iconPause.style.display = '';
+
+      currentAudio.addEventListener('timeupdate', function() {
+        if (currentAudio.duration) {
+          progressBar.style.width = (currentAudio.currentTime / currentAudio.duration * 100) + '%';
+        }
+      });
+
+      currentAudio.addEventListener('ended', function() {
+        iconPlay.style.display = '';
+        iconPause.style.display = 'none';
+        progressBar.style.width = '0%';
+        currentAudio = null;
+        currentBtn = null;
+      });
+    });
+  });
+
+  // Click on progress bar to seek
+  document.querySelectorAll('.sermon-progress').forEach(function(bar) {
+    bar.addEventListener('click', function(e) {
+      if (currentAudio && currentAudio.duration) {
+        var rect = this.getBoundingClientRect();
+        var pos = (e.clientX - rect.left) / rect.width;
+        currentAudio.currentTime = pos * currentAudio.duration;
+      }
+    });
+  });
 });
 </script>

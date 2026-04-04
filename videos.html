@@ -1,0 +1,65 @@
+---
+layout: default
+title: "Видеопроповеди"
+description: "Видеозаписи проповедей церкви ЕХБ «Преображение»"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Видеопроповеди</h1>
+    <p>Видеозаписи наших богослужений</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="sermons-controls">
+      <input type="text" id="video-search" class="sermon-search" placeholder="Поиск по названию...">
+    </div>
+
+    <div class="video-grid" id="video-grid">
+      {% assign videos_sorted = site.data.videos | sort: "date" | reverse %}
+      {% for video in videos_sorted %}
+      <a href="{{ video.url }}" target="_blank" class="video-card" data-search="{{ video.title | downcase }}">
+        <div class="video-card-play">
+          <svg viewBox="0 0 24 24" width="40" height="40"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+        </div>
+        <div class="video-card-info">
+          <h3>{{ video.title }}</h3>
+          <div class="video-card-meta">
+            <span>{{ video.date | slice: 8, 2 }}.{{ video.date | slice: 5, 2 }}.{{ video.date | slice: 0, 4 }}</span>
+            <span>{{ video.duration }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <p class="sermons-empty" id="video-empty" style="display:none;">Ничего не найдено</p>
+
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="https://rutube.ru/plst/483851" target="_blank" class="btn btn-primary">Все видео на Rutube</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var search = document.getElementById('video-search');
+  var cards = document.querySelectorAll('.video-card');
+  var empty = document.getElementById('video-empty');
+
+  search.addEventListener('input', function() {
+    var query = this.value.toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card) {
+      var show = !query || card.dataset.search.includes(query);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    empty.style.display = visible === 0 ? '' : 'none';
+  });
+});
+</script>

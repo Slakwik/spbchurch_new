@@ -624,6 +624,17 @@ img {
   margin-bottom: 6px;
 }
 
+.speaker-link {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-accent);
+}
+
+.speaker-link:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
 .sermon-desc {
   font-size: 0.9rem;
   color: var(--color-text-light);

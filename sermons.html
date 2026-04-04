@@ -31,7 +31,7 @@ description: "Проповеди церкви ЕХБ «Преображение�
         </div>
         <div class="sermon-content">
           <h3>{{ sermon.title }}</h3>
-          <p class="sermon-speaker">{{ sermon.speaker }}</p>
+          <p class="sermon-speaker"><a href="#" class="speaker-link" data-speaker="{{ sermon.speaker }}">{{ sermon.speaker }}</a></p>
           {% if sermon.description != "" %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
           {% if sermon.duration %}{% assign dur_parts = sermon.duration | split: ":" %}{% assign dur_h = dur_parts[0] | plus: 0 %}{% assign dur_m = dur_parts[1] | plus: 0 %}{% if dur_h > 0 %}<span class="sermon-duration">{{ dur_h }} ч {{ dur_m }} мин</span>{% else %}<span class="sermon-duration">{{ dur_m }} мин</span>{% endif %}{% endif %}
           <div class="sermon-audio">
@@ -87,6 +87,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
   search.addEventListener('input', filterSermons);
   yearFilter.addEventListener('change', filterSermons);
+
+  // Speaker link — fill search with speaker name
+  document.querySelectorAll('.speaker-link').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      search.value = this.dataset.speaker;
+      filterSermons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 
   // Audio player
   var currentAudio = null;

@@ -33,7 +33,7 @@ description: "Проповеди церкви ЕХБ «Преображение�
           <h3>{{ sermon.title }}</h3>
           <p class="sermon-speaker">{{ sermon.speaker }}</p>
           {% if sermon.description != "" %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
-          {% if sermon.duration %}<span class="sermon-duration">{{ sermon.duration }}</span>{% endif %}
+          {% if sermon.duration %}{% assign dur_parts = sermon.duration | split: ":" %}{% assign dur_h = dur_parts[0] | plus: 0 %}{% assign dur_m = dur_parts[1] | plus: 0 %}{% if dur_h > 0 %}<span class="sermon-duration">{{ dur_h }} ч {{ dur_m }} мин</span>{% else %}<span class="sermon-duration">{{ dur_m }} мин</span>{% endif %}{% endif %}
           <div class="sermon-audio">
             <button class="sermon-play-btn" data-src="{{ sermon.audio }}" aria-label="Воспроизвести">
               <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>

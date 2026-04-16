@@ -16,202 +16,177 @@ description: "Прослушать проповедь"
     <div class="sermon-page">
       <a href="/sermons.html" class="sermon-back-link">&larr; Все проповеди</a>
 
-      <p class="sermon-loading" id="sermon-loading">Загрузка…</p>
-
-      <div class="sermon-page-card hidden" id="sermon-card">
+      <div class="sermon-page-card" id="sermon-card" style="display:none;">
         <div class="sermon-page-meta">
           <span class="sermon-page-date" id="sermon-date"></span>
           <span class="sermon-page-duration" id="sermon-duration"></span>
         </div>
 
         <div class="sermon-page-player">
-          <button class="sermon-page-play-btn" id="play-btn" aria-label="Воспроизвести" aria-pressed="false">
-            <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
-            <svg class="icon-pause hidden" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="3" width="4" height="18" fill="currentColor"/><rect x="15" y="3" width="4" height="18" fill="currentColor"/></svg>
+          <button class="sermon-page-play-btn" id="play-btn" aria-label="Воспроизвести">
+            <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" width="28" height="28" style="display:none"><rect x="5" y="3" width="4" height="18" fill="currentColor"/><rect x="15" y="3" width="4" height="18" fill="currentColor"/></svg>
           </button>
           <div class="sermon-page-progress-wrap">
-            <div class="sermon-page-progress" id="progress-bar" role="progressbar" aria-label="Прогресс воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="sermon-page-progress" id="progress-bar">
               <div class="sermon-page-progress-fill" id="progress-fill"></div>
             </div>
             <div class="sermon-page-time">
-              <span id="time-current" aria-live="off">0:00</span>
+              <span id="time-current">0:00</span>
               <span id="time-total">0:00</span>
             </div>
           </div>
           <div class="sermon-page-volume">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="currentColor"/></svg>
-            <input type="range" id="volume" min="0" max="100" value="80" aria-label="Громкость">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="currentColor"/></svg>
+            <input type="range" id="volume" min="0" max="100" value="80">
           </div>
         </div>
 
-        <p class="sermon-audio-error hidden" id="audio-error">Не удалось загрузить аудио. Попробуйте обновить страницу или скачайте файл.</p>
-
         <div class="sermon-page-download">
           <a href="#" id="download-link" download>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5z" fill="currentColor"/><path d="M5 18h14v2H5z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 16l-5-5h3V4h4v7h3l-5 5z" fill="currentColor"/><path d="M5 18h14v2H5z" fill="currentColor"/></svg>
             Скачать проповедь
           </a>
         </div>
 
-        <div class="sermon-page-description hidden" id="sermon-description">
+        <div class="sermon-page-description" id="sermon-description" style="display:none;">
           <h3>Описание</h3>
           <p id="sermon-desc-text"></p>
         </div>
 
-        <div class="sermon-page-speaker-link">
+        <div class="sermon-page-speaker-link" id="sermon-speaker-link">
           <a href="#" id="speaker-filter-link">Все проповеди этого проповедника &rarr;</a>
         </div>
       </div>
 
-      <p class="sermon-not-found hidden" id="sermon-not-found">Проповедь не найдена. <a href="/sermons.html">Вернуться к списку</a></p>
+      <p class="sermon-not-found" id="sermon-not-found" style="display:none;">Проповедь не найдена. <a href="/sermons.html">Вернуться к списку</a></p>
     </div>
   </div>
 </section>
 
 <script>
+var sermonsData = [
+  {% assign sermons_sorted = site.data.sermons | sort: "date" | reverse %}
+  {% for sermon in sermons_sorted %}
+  {
+    id: {{ sermon.id }},
+    title: {{ sermon.title | jsonify }},
+    speaker: {{ sermon.speaker | jsonify }},
+    date: {{ sermon.date | jsonify }},
+    description: {{ sermon.description | jsonify }},
+    duration: {{ sermon.duration | jsonify }},
+    audio: {{ sermon.audio | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+];
+
 document.addEventListener('DOMContentLoaded', function() {
   var params = new URLSearchParams(window.location.search);
   var id = parseInt(params.get('id'));
-  var loading = document.getElementById('sermon-loading');
-  var notFound = document.getElementById('sermon-not-found');
-  var card = document.getElementById('sermon-card');
 
-  function showNotFound() {
-    loading.classList.add('hidden');
-    notFound.classList.remove('hidden');
+  var sermon = sermonsData.find(function(s) { return s.id === id; });
+
+  if (!sermon) {
+    document.getElementById('sermon-not-found').style.display = '';
+    return;
   }
 
-  if (!id) { showNotFound(); return; }
+  // Fill page data
+  document.getElementById('sermon-title').textContent = sermon.title;
+  document.getElementById('sermon-speaker').textContent = sermon.speaker;
+  document.title = sermon.title + ' — ' + sermon.speaker;
 
-  fetch('/assets/data/sermons.json')
-    .then(function(r) {
-      if (!r.ok) throw new Error('fetch failed');
-      return r.json();
-    })
-    .then(function(sermons) {
-      var sermon = sermons.find(function(s) { return s.id === id; });
-      if (!sermon) { showNotFound(); return; }
-      renderSermon(sermon);
-    })
-    .catch(function() { showNotFound(); });
+  // Date
+  var months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var parts = sermon.date.split('-');
+  var dateStr = parseInt(parts[2]) + ' ' + months[parseInt(parts[1]) - 1] + ' ' + parts[0];
+  document.getElementById('sermon-date').textContent = dateStr;
 
-  function renderSermon(sermon) {
-    document.getElementById('sermon-title').textContent = sermon.title;
-    document.getElementById('sermon-speaker').textContent = sermon.speaker;
-    document.title = sermon.title + ' — ' + sermon.speaker;
-
-    var months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-    var parts = sermon.date.split('-');
-    var dateStr = parseInt(parts[2]) + ' ' + months[parseInt(parts[1]) - 1] + ' ' + parts[0];
-    document.getElementById('sermon-date').textContent = dateStr;
-
-    if (sermon.duration) {
-      var dp = sermon.duration.split(':');
-      var h = parseInt(dp[0]), m = parseInt(dp[1]);
-      document.getElementById('sermon-duration').textContent = h > 0 ? h + ' ч ' + m + ' мин' : m + ' мин';
-    }
-
-    if (sermon.description) {
-      var desc = document.getElementById('sermon-description');
-      desc.classList.remove('hidden');
-      document.getElementById('sermon-desc-text').textContent = sermon.description;
-    }
-
-    document.getElementById('speaker-filter-link').href = '/sermons.html?speaker=' + encodeURIComponent(sermon.speaker);
-    document.getElementById('download-link').href = sermon.audio;
-
-    loading.classList.add('hidden');
-    card.classList.remove('hidden');
-
-    initPlayer(sermon);
+  // Duration
+  if (sermon.duration) {
+    var dp = sermon.duration.split(':');
+    var h = parseInt(dp[0]), m = parseInt(dp[1]);
+    document.getElementById('sermon-duration').textContent = h > 0 ? h + ' ч ' + m + ' мин' : m + ' мин';
   }
 
-  function initPlayer(sermon) {
-    var audio = new Audio(sermon.audio);
-    var playBtn = document.getElementById('play-btn');
-    var iconPlay = playBtn.querySelector('.icon-play');
-    var iconPause = playBtn.querySelector('.icon-pause');
-    var progressBar = document.getElementById('progress-bar');
-    var progressFill = document.getElementById('progress-fill');
-    var timeCurrent = document.getElementById('time-current');
-    var timeTotal = document.getElementById('time-total');
-    var volumeSlider = document.getElementById('volume');
-    var audioError = document.getElementById('audio-error');
-    var storageKey = 'sermon-position-' + sermon.id;
-
-    audio.volume = 0.8;
-
-    function formatTime(sec) {
-      var s = Math.floor(sec);
-      var h = Math.floor(s / 3600);
-      var m = Math.floor((s % 3600) / 60);
-      var ss = s % 60;
-      var pad = function(n) { return n < 10 ? '0' + n : n; };
-      if (h > 0) return h + ':' + pad(m) + ':' + pad(ss);
-      return m + ':' + pad(ss);
-    }
-
-    playBtn.addEventListener('click', function() {
-      if (audio.paused) {
-        audio.play();
-        iconPlay.classList.add('hidden');
-        iconPause.classList.remove('hidden');
-        playBtn.setAttribute('aria-pressed', 'true');
-        playBtn.setAttribute('aria-label', 'Пауза');
-      } else {
-        audio.pause();
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        playBtn.setAttribute('aria-pressed', 'false');
-        playBtn.setAttribute('aria-label', 'Воспроизвести');
-      }
-    });
-
-    audio.addEventListener('loadedmetadata', function() {
-      timeTotal.textContent = formatTime(audio.duration);
-      var saved = parseFloat(localStorage.getItem(storageKey));
-      if (saved && saved < audio.duration - 5) {
-        audio.currentTime = saved;
-      }
-    });
-
-    audio.addEventListener('timeupdate', function() {
-      if (audio.duration) {
-        var pct = audio.currentTime / audio.duration * 100;
-        progressFill.style.width = pct + '%';
-        timeCurrent.textContent = formatTime(audio.currentTime);
-        progressBar.setAttribute('aria-valuenow', Math.round(pct));
-        if (Math.floor(audio.currentTime) % 5 === 0) {
-          localStorage.setItem(storageKey, audio.currentTime);
-        }
-      }
-    });
-
-    audio.addEventListener('ended', function() {
-      iconPlay.classList.remove('hidden');
-      iconPause.classList.add('hidden');
-      progressFill.style.width = '0%';
-      timeCurrent.textContent = '0:00';
-      playBtn.setAttribute('aria-pressed', 'false');
-      playBtn.setAttribute('aria-label', 'Воспроизвести');
-      localStorage.removeItem(storageKey);
-    });
-
-    audio.addEventListener('error', function() {
-      audioError.classList.remove('hidden');
-    });
-
-    progressBar.addEventListener('click', function(e) {
-      if (audio.duration) {
-        var rect = this.getBoundingClientRect();
-        var pos = (e.clientX - rect.left) / rect.width;
-        audio.currentTime = pos * audio.duration;
-      }
-    });
-
-    volumeSlider.addEventListener('input', function() {
-      audio.volume = this.value / 100;
-    });
+  // Description
+  if (sermon.description) {
+    document.getElementById('sermon-description').style.display = '';
+    document.getElementById('sermon-desc-text').textContent = sermon.description;
   }
+
+  // Speaker link
+  var speakerLink = document.getElementById('speaker-filter-link');
+  speakerLink.href = '/sermons.html?speaker=' + encodeURIComponent(sermon.speaker);
+
+  // Download
+  document.getElementById('download-link').href = sermon.audio;
+
+  // Show card
+  document.getElementById('sermon-card').style.display = '';
+
+  // Audio player
+  var audio = new Audio(sermon.audio);
+  var playBtn = document.getElementById('play-btn');
+  var iconPlay = playBtn.querySelector('.icon-play');
+  var iconPause = playBtn.querySelector('.icon-pause');
+  var progressBar = document.getElementById('progress-bar');
+  var progressFill = document.getElementById('progress-fill');
+  var timeCurrent = document.getElementById('time-current');
+  var timeTotal = document.getElementById('time-total');
+  var volumeSlider = document.getElementById('volume');
+
+  audio.volume = 0.8;
+
+  function formatTime(sec) {
+    var s = Math.floor(sec);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var ss = s % 60;
+    if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+
+  playBtn.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.play();
+      iconPlay.style.display = 'none';
+      iconPause.style.display = '';
+    } else {
+      audio.pause();
+      iconPlay.style.display = '';
+      iconPause.style.display = 'none';
+    }
+  });
+
+  audio.addEventListener('loadedmetadata', function() {
+    timeTotal.textContent = formatTime(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', function() {
+    if (audio.duration) {
+      progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      timeCurrent.textContent = formatTime(audio.currentTime);
+    }
+  });
+
+  audio.addEventListener('ended', function() {
+    iconPlay.style.display = '';
+    iconPause.style.display = 'none';
+    progressFill.style.width = '0%';
+    timeCurrent.textContent = '0:00';
+  });
+
+  progressBar.addEventListener('click', function(e) {
+    if (audio.duration) {
+      var rect = this.getBoundingClientRect();
+      var pos = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = pos * audio.duration;
+    }
+  });
+
+  volumeSlider.addEventListener('input', function() {
+    audio.volume = this.value / 100;
+  });
 });
 </script>

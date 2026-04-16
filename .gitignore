@@ -4,3 +4,6 @@ _site/
 *.gem
 .bundle/
 vendor/
+_start.sh
+_sermons.yaml
+.DS_Store

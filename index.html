@@ -4,38 +4,84 @@ title: null
 description: "Церковь ЕХБ «Преображение» — евангельская церковь христиан-баптистов в Санкт-Петербурге"
 ---
 
+{% assign sermons_sorted = site.data.sermons | sort: "date" | reverse %}
+{% assign latest_sermon = sermons_sorted | first %}
+{% assign sermons_3 = sermons_sorted | slice: 0, 3 %}
+
 <section class="hero">
-  <div class="hero-overlay"></div>
-  <div class="container hero-content">
-    <p class="hero-subtitle">Добро пожаловать</p>
-    <h1 class="hero-title">Преображение</h1>
-    <p class="hero-verse">&laquo;Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы всякий верующий в Него, не погиб, но имел жизнь вечную&raquo;<br><span>Иоанна 3:16</span></p>
-    <div class="hero-actions">
-      <a href="/about.html" class="btn btn-primary">О церкви</a>
-      <a href="#visit" class="btn btn-outline">Посетить служение</a>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Воскресное собрание · каждую неделю</div>
+      <h1 class="hero-title">Слово, ради<br>которого <em>стоит</em><br>собираться.</h1>
+      <p class="hero-lede">
+        Молодая евангельская община в Санкт-Петербурге. Мы собираемся, чтобы вместе читать Библию, молиться, петь и быть рядом — без сцены и шоу. Просто люди и Слово.
+      </p>
+      <div class="hero-actions">
+        <a href="#visit" class="btn btn-primary">Прийти на собрание →</a>
+        <a href="/sermons.html" class="btn btn-outline">Послушать проповедь</a>
+      </div>
     </div>
+
+    {% if latest_sermon %}
+    <a href="/sermon.html?id={{ latest_sermon.id }}" class="hero-visual" aria-label="Слушать последнюю проповедь">
+      <div class="hero-visual-meta">
+        <div class="hero-visual-top">
+          <span>Проповедь · {{ latest_sermon.id }}</span>
+          <span>{{ latest_sermon.date | slice: 8, 2 }}.{{ latest_sermon.date | slice: 5, 2 }}.{{ latest_sermon.date | slice: 0, 4 }}</span>
+        </div>
+        <div class="hero-visual-bottom">
+          <span class="who">{{ latest_sermon.title }}</span>
+          <span class="what">{{ latest_sermon.speaker }}{% if latest_sermon.duration %} · {% assign dp = latest_sermon.duration | split: ":" %}{% assign dh = dp[0] | plus: 0 %}{% assign dm = dp[1] | plus: 0 %}{% if dh > 0 %}{{ dh }} ч {{ dm }} мин{% else %}{{ dm }} мин{% endif %}{% endif %}</span>
+        </div>
+      </div>
+      <span class="hero-visual-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+      </span>
+    </a>
+    {% endif %}
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Слово · Хлеб · Вино</span>
+    <span>Молитва · Псалмы · Свидетельство</span>
+    <span>Воскресенье 17:00</span>
+    <span>Средний пр. В.О., 18Б</span>
+    <span>Прямой эфир радио 24/7</span>
+    <span>Слово · Хлеб · Вино</span>
+    <span>Молитва · Псалмы · Свидетельство</span>
+    <span>Воскресенье 17:00</span>
+    <span>Средний пр. В.О., 18Б</span>
+    <span>Прямой эфир радио 24/7</span>
+  </div>
+</div>
+
 <section class="section" id="visit">
   <div class="container">
-    <div class="section-header reveal">
-      <h2>Добро пожаловать</h2>
-      <p>Мы рады каждому гостю на наших богослужениях</p>
+    <div class="section-head">
+      <div>
+        <div class="kicker"><span class="num">01</span> Где и когда</div>
+        <h2 class="section-title">Приходи в <em>гости</em></h2>
+      </div>
+      <div class="section-aside">
+        Двери открыты для всех. Не нужно никуда записываться, не нужен дресс-код, не нужно знать «как себя вести». Просто приходи.
+      </div>
     </div>
+
     <div class="info-cards">
+      <div class="info-card reveal">
+        <div class="info-card-icon">17:00</div>
+        <h3>Воскресенье</h3>
+        <p>Богослужение каждую неделю. Раз в месяц — причастие.</p>
+      </div>
       <div class="info-card reveal reveal-delay-1">
-        <div class="info-card-icon">&#128337;</div>
-        <h3>Время служений</h3>
-        <p>Каждое воскресенье<br><strong>17:00</strong></p>
+        <div class="info-card-icon">⌖</div>
+        <h3>Адрес</h3>
+        <p>Средний проспект В.О., 18Б<br>Санкт-Петербург</p>
       </div>
       <div class="info-card reveal reveal-delay-2">
-        <div class="info-card-icon">&#128205;</div>
-        <h3>Адрес</h3>
-        <p>Санкт-Петербург<br><strong>Средний пр. В.О., 18Б</strong></p>
-      </div>
-      <div class="info-card reveal reveal-delay-3">
-        <div class="info-card-icon">&#9993;</div>
+        <div class="info-card-icon">@</div>
         <h3>Связаться</h3>
         <p><a href="mailto:info@spbchurch.ru">info@spbchurch.ru</a><br><a href="https://t.me/spbchurch_ru" target="_blank" rel="noopener noreferrer">Telegram</a></p>
       </div>
@@ -43,25 +89,108 @@ description: "Церковь ЕХБ «Преображение» — еванг�
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section">
   <div class="container">
-    <div class="section-header reveal">
-      <h2>О нашей церкви</h2>
+    <div class="section-head">
+      <div>
+        <div class="kicker"><span class="num">02</span> Свежие проповеди</div>
+        <h2 class="section-title">Что мы читали <em>недавно</em></h2>
+      </div>
+      <div class="section-aside">
+        Каждое воскресенье — разбор отрывка из Писания. Запись доступна сразу после собрания.
+        <a href="/sermons.html" class="section-link">Весь архив, {{ site.data.sermons.size }} проповедей →</a>
+      </div>
     </div>
-    <div class="about-preview reveal">
-      <p>Церковь &laquo;Преображение&raquo; &mdash; это община верующих людей, объединённых верой в Иисуса Христа. Мы стремимся жить по Слову Божьему, служить друг другу и нести Евангелие людям вокруг нас.</p>
-      <a href="/about.html" class="link-arrow">Подробнее о церкви &rarr;</a>
+
+    <div class="sermons-grid">
+      {% for sermon in sermons_3 %}
+      {% assign idx = forloop.index %}
+      <a href="/sermon.html?id={{ sermon.id }}" class="sermon-card reveal{% if idx == 2 %} reveal-delay-1{% elsif idx == 3 %} reveal-delay-2{% endif %}">
+        <div class="sermon-thumb sermon-thumb-{{ idx }}">
+          <div class="sermon-thumb-meta">
+            <span>№ {{ sermon.id }}</span>
+            {% if sermon.duration %}{% assign dp = sermon.duration | split: ":" %}{% assign dh = dp[0] | plus: 0 %}{% assign dm = dp[1] | plus: 0 %}<span>{% if dh > 0 %}{{ dh }} ч {{ dm }} мин{% else %}{{ dm }} мин{% endif %}</span>{% endif %}
+          </div>
+          <span class="sermon-thumb-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+          {% if idx == 1 and sermon.description != "" %}
+          <p class="sermon-thumb-quote">«{{ sermon.description | truncate: 90 }}»</p>
+          {% endif %}
+        </div>
+        <div class="sermon-info">
+          <div class="sermon-info-meta">
+            <span>{{ sermon.date | slice: 8, 2 }}.{{ sermon.date | slice: 5, 2 }}.{{ sermon.date | slice: 0, 4 }}</span>
+          </div>
+          <h3>{{ sermon.title }}</h3>
+          <p class="speaker">Проповедник — <em>{{ sermon.speaker }}</em></p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="verse-moment">
+  <div class="container verse-moment-inner">
+    <p class="verse-quote-big">
+      Так будет слово Моё, которое исходит из уст Моих — оно <em>не возвращается ко Мне тщетным</em>, но исполняет то, что Мне угодно.
+    </p>
+    <div class="verse-cite-big">Исаии 55:11 · Стих недели</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker"><span class="num">03</span> Жизнь общины</div>
+        <h2 class="section-title">Не <em>только</em> по воскресеньям</h2>
+      </div>
+      <div class="section-aside">
+        Малые группы по изучению Писания, музыка, общение, помощь. Большая часть жизни церкви — между собраниями.
+      </div>
+    </div>
+
+    <div class="community-grid">
+      <a class="community-card cc-1 reveal" href="/sermons.html">
+        <span class="cc-pin">Архив · {{ site.data.sermons.size }} проповедей</span>
+        <h3>Слушай разбор Писания — всё, что мы прочитали с 2008 года</h3>
+      </a>
+      <a class="community-card cc-2 reveal reveal-delay-1" href="/events.html">
+        <span class="cc-pin">События</span>
+        <h3>Что в этом месяце</h3>
+      </a>
+      <div class="community-card cc-3 reveal reveal-delay-2">
+        <span class="cc-pin">Свидетельство</span>
+        <p class="cc-quote">«Здесь меня впервые научили читать Библию не как набор правил, а как письмо.»</p>
+        <p class="cc-3-author">— член церкви</p>
+      </div>
+      <a class="community-card cc-4 reveal reveal-delay-1" href="/radio.html" target="_blank" rel="noopener noreferrer">
+        <span class="cc-pin">Эфир 24/7</span>
+        <h3>Христианское радио</h3>
+      </a>
+      <a class="community-card cc-5 reveal reveal-delay-2" href="https://t.me/spbchurch_ru" target="_blank" rel="noopener noreferrer">
+        <span class="cc-pin">Малая группа</span>
+        <h3>Ищешь, куда прийти? — Напиши нам</h3>
+      </a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-header reveal">
-      <h2>Как нас найти</h2>
+    <div class="section-head">
+      <div>
+        <div class="kicker"><span class="num">04</span> Как нас найти</div>
+        <h2 class="section-title">Васильевский <em>остров</em></h2>
+      </div>
+      <div class="section-aside">
+        Средний проспект, 18Б. Удобно от метро Василеостровская. Если потерялся — пиши, встретим.
+      </div>
     </div>
     <div class="map-container reveal">
-      <iframe src="https://yandex.ru/map-widget/v1/2/saint-petersburg/house/sredniy_prospekt_vasilyevskogo_ostrova_18b/Z0kYdA9jTE0EQFtjfXV1dX5lbQ==/?ll=30.283582%2C59.944269&si=y1eg21v95xrznkma8utmzay740&utm_source=share&z=16.69" width="100%" height="400" frameborder="0" style="border-radius: 16px;"></iframe>
+      <iframe src="https://yandex.ru/map-widget/v1/2/saint-petersburg/house/sredniy_prospekt_vasilyevskogo_ostrova_18b/Z0kYdA9jTE0EQFtjfXV1dX5lbQ==/?ll=30.283582%2C59.944269&si=y1eg21v95xrznkma8utmzay740&utm_source=share&z=16.69" width="100%" height="420" frameborder="0" style="border-radius: 4px;"></iframe>
     </div>
   </div>
 </section>

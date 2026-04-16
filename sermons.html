@@ -1,25 +1,26 @@
 ---
 layout: default
 title: "Проповеди"
-description: "Проповеди церкви ЕХБ «Преображение»"
+description: "Архив проповедей церкви ЕХБ «Преображение»"
 ---
 
 <section class="page-hero">
   <div class="container">
+    <div class="kicker"><span class="num">01</span> Архив</div>
     <h1>Проповеди</h1>
-    <p>Записи проповедей наших служений</p>
+    <p>{{ site.data.sermons.size }} записей · 2008—2026</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="sermons-secondary-links">
-      <a href="/videos.html" class="sermons-video-link">Видеозаписи проповедей &rarr;</a>
-      <a href="/streams.html" class="sermons-video-link">Трансляции богослужений &rarr;</a>
+      <a href="/videos.html" class="sermons-video-link">Видео на Rutube →</a>
+      <a href="/streams.html" class="sermons-video-link">Трансляции богослужений →</a>
     </div>
 
     <div class="sermons-controls">
-      <input type="text" id="sermon-search" class="sermon-search" placeholder="Поиск по названию, проповеднику или теме...">
+      <input type="text" id="sermon-search" class="sermon-search" placeholder="Поиск по названию, проповеднику или теме…">
       <select id="sermon-year" class="sermon-filter">
         <option value="">Все годы</option>
       </select>
@@ -37,13 +38,15 @@ description: "Проповеди церкви ЕХБ «Преображение�
         <div class="sermon-content">
           <h3>{{ sermon.title }}</h3>
           <p class="sermon-speaker-text">{{ sermon.speaker }}</p>
-          {% if sermon.description != "" %}<p class="sermon-desc">{{ sermon.description }}</p>{% endif %}
+          {% if sermon.description != "" %}<p class="sermon-desc">{{ sermon.description | truncate: 180 }}</p>{% endif %}
+        </div>
+        <div>
           {% if sermon.duration %}{% assign dur_parts = sermon.duration | split: ":" %}{% assign dur_h = dur_parts[0] | plus: 0 %}{% assign dur_m = dur_parts[1] | plus: 0 %}{% if dur_h > 0 %}<span class="sermon-duration">{{ dur_h }} ч {{ dur_m }} мин</span>{% else %}<span class="sermon-duration">{{ dur_m }} мин</span>{% endif %}{% endif %}
         </div>
       </a>
       {% endfor %}
     </div>
-    <p class="sermons-empty" id="sermons-empty" style="display:none;">Ничего не найдено</p>
+    <p class="sermons-empty hidden" id="sermons-empty">Ничего не найдено</p>
   </div>
 </section>
 
@@ -54,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var items = document.querySelectorAll('.sermon-item');
   var empty = document.getElementById('sermons-empty');
 
-  // Populate year filter
   var years = new Set();
   items.forEach(function(item) { years.add(item.dataset.year); });
   Array.from(years).sort().reverse().forEach(function(year) {
@@ -75,13 +77,12 @@ document.addEventListener('DOMContentLoaded', function() {
       item.style.display = show ? '' : 'none';
       if (show) visible++;
     });
-    empty.style.display = visible === 0 ? '' : 'none';
+    empty.classList.toggle('hidden', visible !== 0);
   }
 
   search.addEventListener('input', filterSermons);
   yearFilter.addEventListener('change', filterSermons);
 
-  // Check for speaker filter from URL
   var urlParams = new URLSearchParams(window.location.search);
   var speaker = urlParams.get('speaker');
   if (speaker) {

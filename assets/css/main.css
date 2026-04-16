@@ -1042,11 +1042,26 @@ a.sermon-item--link:hover .sermon-content h3 {
   letter-spacing: 0.3px;
 }
 
-.sermon-not-found {
+.sermon-not-found,
+.sermon-loading {
   text-align: center;
   color: var(--color-text-light);
   padding: 60px 0;
   font-size: 1.1rem;
+}
+
+.sermon-audio-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none !important;
 }
 
 /* === Video Grid === */
@@ -1110,9 +1125,14 @@ a.sermon-item--link:hover .sermon-content h3 {
   color: var(--color-text-light);
 }
 
-.sermons-video-link {
-  display: inline-block;
+.sermons-secondary-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
+}
+
+.sermons-video-link {
   font-weight: 600;
   color: var(--color-accent);
   transition: all var(--transition);

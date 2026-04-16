@@ -21,7 +21,7 @@ description: "Видеозаписи проповедей церкви ЕХБ «
     <div class="video-grid" id="video-grid">
       {% assign videos_sorted = site.data.videos | sort: "date" | reverse %}
       {% for video in videos_sorted %}
-      <a href="{{ video.url }}" target="_blank" class="video-card" data-search="{{ video.title | downcase }}">
+      <a href="{{ video.url }}" target="_blank" rel="noopener noreferrer" class="video-card" data-search="{{ video.title | downcase }}">
         <div class="video-card-play">
           <svg viewBox="0 0 24 24" width="40" height="40"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
         </div>
@@ -39,7 +39,7 @@ description: "Видеозаписи проповедей церкви ЕХБ «
     <p class="sermons-empty" id="video-empty" style="display:none;">Ничего не найдено</p>
 
     <div style="text-align: center; margin-top: 32px;">
-      <a href="https://rutube.ru/plst/483851" target="_blank" class="btn btn-primary">Все видео на Rutube</a>
+      <a href="https://rutube.ru/plst/483851" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Все видео на Rutube</a>
     </div>
 
   </div>

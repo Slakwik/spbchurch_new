@@ -2,6 +2,14 @@ title: "Церковь ЕХБ «Преображение»"
 description: "Евангельская церковь в Санкт-Петербурге"
 url: "https://spbchurch.ru"
 baseurl: ""
+image: /assets/images/hero-easter.jpg
+twitter:
+  card: summary_large_image
+social:
+  name: Церковь Преображение
+  links:
+    - https://t.me/spbchurch_ru
+    - https://vk.com/spbchurch
 
 timezone: Europe/Moscow
 lang: ru

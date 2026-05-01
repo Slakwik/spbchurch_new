@@ -189,9 +189,10 @@ description: "Церковь ЕХБ «Преображение» — еванг�
     </div>
 
     <div class="community-grid">
+      {% assign first_sermon = site.data.sermons | sort: "date" | first %}
       <a class="community-card cc-1 reveal" href="/sermons.html">
         <span class="cc-pin">Архив · {{ site.data.sermons.size }} проповедей</span>
-        <h3>Слушай разбор Писания — всё, что мы прочитали с 2008 года</h3>
+        <h3>Слушай разбор Писания — всё, что мы прочитали с {{ first_sermon.date | slice: 0, 4 }} года</h3>
       </a>
       <a class="community-card cc-2 reveal reveal-delay-1" href="/events.html">
         <span class="cc-pin">События</span>

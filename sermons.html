@@ -8,7 +8,10 @@ description: "Архив проповедей церкви ЕХБ «Преобр
   <div class="container">
     <div class="kicker"><span class="num">01</span> Архив</div>
     <h1>Проповеди</h1>
-    <p>{{ site.data.sermons.size }} записей · 2008—2026</p>
+    {% assign sermons_by_date = site.data.sermons | sort: "date" %}
+    {% assign sermons_first_year = sermons_by_date | first %}
+    {% assign sermons_last_year = sermons_by_date | last %}
+    <p>{{ site.data.sermons.size }} записей · {{ sermons_first_year.date | slice: 0, 4 }}—{{ sermons_last_year.date | slice: 0, 4 }}</p>
   </div>
 </section>
 

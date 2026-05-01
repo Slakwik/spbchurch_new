@@ -1754,6 +1754,222 @@ a.sermon-item--link:hover .sermon-day { color: var(--clay-deep); }
   margin-top: 12px;
 }
 
+/* === Watch latest broadcast === */
+.watch-cover {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 7;
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(212, 160, 80, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(196, 68, 26, 0.45), transparent 55%),
+    linear-gradient(135deg, #2a2520 0%, #1a1614 50%, #3a1a10 100%);
+  transition: transform var(--t-slow);
+  cursor: pointer;
+}
+
+.watch-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 80px,
+      rgba(241, 235, 222, 0.03) 80px,
+      rgba(241, 235, 222, 0.03) 81px
+    );
+  pointer-events: none;
+}
+
+.watch-cover:hover {
+  transform: translateY(-4px);
+  color: var(--paper);
+}
+
+.watch-cover-meta-top {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.watch-cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--clay-soft);
+}
+
+.watch-cover-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 4px rgba(196, 68, 26, 0.2);
+}
+
+.watch-cover-link {
+  color: rgba(241, 235, 222, 0.65);
+  transition: color var(--t);
+}
+
+.watch-cover:hover .watch-cover-link { color: var(--paper); }
+
+.watch-cover-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all var(--t);
+}
+
+.watch-cover-play::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 235, 222, 0.3);
+  transition: all var(--t);
+}
+
+.watch-cover-play::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 235, 222, 0.12);
+  transition: all var(--t);
+}
+
+.watch-cover-play svg { width: 30px; height: 30px; margin-left: 4px; }
+
+.watch-cover:hover .watch-cover-play {
+  background: var(--clay);
+  color: var(--paper);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.watch-cover:hover .watch-cover-play::before {
+  inset: -16px;
+  border-color: rgba(241, 235, 222, 0.5);
+}
+
+.watch-cover-bottom {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  z-index: 2;
+}
+
+.watch-cover-text { min-width: 0; }
+
+.watch-cover-title {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  margin-bottom: 10px;
+}
+
+.watch-cover-title em {
+  font-style: italic;
+  color: var(--clay-soft);
+  font-weight: 400;
+}
+
+.watch-cover-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(241, 235, 222, 0.55);
+}
+
+.watch-cover-stats {
+  display: flex;
+  gap: 32px;
+  flex-shrink: 0;
+}
+
+.watch-cover-stat {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch-cover-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(241, 235, 222, 0.5);
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .watch-cover {
+    aspect-ratio: 4 / 5;
+  }
+  .watch-cover-meta-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  .watch-cover-play {
+    width: 72px;
+    height: 72px;
+  }
+  .watch-cover-play svg { width: 24px; height: 24px; }
+  .watch-cover-bottom {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .watch-cover-stats { gap: 20px; }
+  .watch-cover-stat { font-size: 18px; }
+}
+
 /* === Easter CTA === */
 .easter-cta {
   text-align: center;

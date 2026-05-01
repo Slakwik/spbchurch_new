@@ -7,6 +7,8 @@ description: "Церковь ЕХБ «Преображение» — еванг�
 {% assign sermons_sorted = site.data.sermons | sort: "date" | reverse %}
 {% assign latest_sermon = sermons_sorted | first %}
 {% assign sermons_3 = sermons_sorted | slice: 0, 3 %}
+{% assign streams_sorted = site.data.streams | sort: "date" | reverse %}
+{% assign latest_stream = streams_sorted | first %}
 
 <section class="hero">
   <div class="container hero-grid">
@@ -130,6 +132,40 @@ description: "Церковь ЕХБ «Преображение» — еванг�
     </div>
   </div>
 </section>
+
+{% if latest_stream %}
+{% assign sd_parts = latest_stream.date | split: "-" %}
+{% assign sd_y = sd_parts[0] %}
+{% assign sd_m = sd_parts[1] %}
+{% assign sd_d = sd_parts[2] | plus: 0 %}
+{% case sd_m %}{% when "01" %}{% assign sd_mn = "января" %}{% when "02" %}{% assign sd_mn = "февраля" %}{% when "03" %}{% assign sd_mn = "марта" %}{% when "04" %}{% assign sd_mn = "апреля" %}{% when "05" %}{% assign sd_mn = "мая" %}{% when "06" %}{% assign sd_mn = "июня" %}{% when "07" %}{% assign sd_mn = "июля" %}{% when "08" %}{% assign sd_mn = "августа" %}{% when "09" %}{% assign sd_mn = "сентября" %}{% when "10" %}{% assign sd_mn = "октября" %}{% when "11" %}{% assign sd_mn = "ноября" %}{% when "12" %}{% assign sd_mn = "декабря" %}{% endcase %}
+
+<section class="section watch-section">
+  <div class="container">
+    <a href="{{ latest_stream.url }}" target="_blank" rel="noopener noreferrer" class="watch-cover">
+      <div class="watch-cover-meta-top">
+        <span class="watch-cover-kicker">Богослужение · последняя трансляция</span>
+        <span class="watch-cover-link">Открыть на Rutube ↗</span>
+      </div>
+
+      <span class="watch-cover-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+      </span>
+
+      <div class="watch-cover-bottom">
+        <div class="watch-cover-text">
+          <h2 class="watch-cover-title">Смотреть<br><em>{{ sd_d }} {{ sd_mn }}</em></h2>
+          <p class="watch-cover-sub">Полная видеозапись воскресного собрания</p>
+        </div>
+        <div class="watch-cover-stats">
+          <span class="watch-cover-stat"><span class="watch-cover-stat-label">Длительность</span>{{ latest_stream.duration }}</span>
+          <span class="watch-cover-stat"><span class="watch-cover-stat-label">Дата</span>{{ sd_d }}.{{ sd_m }}.{{ sd_y }}</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+{% endif %}
 
 <section class="verse-moment">
   <div class="container verse-moment-inner">

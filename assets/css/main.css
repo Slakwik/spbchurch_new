@@ -1419,6 +1419,44 @@ a.sermon-item--link:hover .sermon-day { color: var(--clay-deep); }
   color: var(--mute);
 }
 
+/* === Events empty state === */
+.events-empty {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 80px 40px;
+  text-align: center;
+  background: var(--paper-warm);
+  position: relative;
+  overflow: hidden;
+}
+
+.events-empty::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clay) 50%, transparent);
+}
+
+.events-empty-title {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+
+.events-empty-sub {
+  font-size: 16px;
+  color: var(--mute);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
 /* === Events === */
 .events-list, .events {
   display: grid;

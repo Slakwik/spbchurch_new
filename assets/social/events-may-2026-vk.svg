@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1620" viewBox="0 0 1080 1620">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&amp;display=swap');
+      .m { font-family: 'Montserrat', 'Helvetica Neue', sans-serif; }
+    </style>
+
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"  stop-color="#3cc4f0"/>
+      <stop offset="50%" stop-color="#7e5dcf"/>
+      <stop offset="100%" stop-color="#e933b4"/>
+    </linearGradient>
+
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1620" fill="url(#bg)"/>
+
+  <!-- Brand -->
+  <text x="540" y="155" class="m" fill="white" font-size="62" font-weight="900" letter-spacing="6" text-anchor="middle" filter="url(#soft)">ПРЕОБРАЖЕНИЕ</text>
+  <text x="540" y="210" class="m" fill="white" font-size="22" font-weight="700" letter-spacing="10" text-anchor="middle" opacity="0.85">ЕХБ | СПБ</text>
+
+  <!-- Hero -->
+  <text x="540" y="510" class="m" fill="white" font-size="280" font-weight="900" letter-spacing="-4" text-anchor="middle" filter="url(#soft)">МАЙ</text>
+  <text x="540" y="640" class="m" fill="white" font-size="120" font-weight="800" letter-spacing="14" text-anchor="middle" filter="url(#soft)">2026</text>
+
+  <!-- Subhead -->
+  <line x1="430" y1="730" x2="650" y2="730" stroke="white" stroke-width="2" opacity="0.7"/>
+  <text x="540" y="780" class="m" fill="white" font-size="26" font-weight="700" letter-spacing="8" text-anchor="middle">РАСПИСАНИЕ СОБЫТИЙ</text>
+
+  <!-- Events -->
+  <g class="m" fill="white">
+    <!-- 02 -->
+    <text x="540" y="900" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">02 СБ | 14:00 | СЕСТРИНСКАЯ</text>
+
+    <!-- 03 (highlight: причастие) -->
+    <text x="540" y="970" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">03 ВС | 17:00 | ПРИЧАСТИЕ</text>
+
+    <!-- 10 -->
+    <text x="540" y="1040" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">10 ВС | 17:00 | СОБРАНИЕ</text>
+
+    <!-- 17 -->
+    <text x="540" y="1110" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">17 ВС | 17:00 | СОБРАНИЕ</text>
+
+    <!-- 22 (highlight) -->
+    <text x="540" y="1180" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">22 ПТ | 19:00 | КВАРТИРНИК</text>
+    <text x="540" y="1218" font-size="22" font-weight="700" letter-spacing="6" text-anchor="middle" opacity="0.92">«ДВЕ РЫБЫ» — АЛЕКСЕЙ ЧЕРНОВОЛОВ</text>
+
+    <!-- 24 -->
+    <text x="540" y="1290" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">24 ВС | 17:00 | СОБРАНИЕ</text>
+
+    <!-- 31 -->
+    <text x="540" y="1360" font-size="34" font-weight="900" letter-spacing="2" text-anchor="middle" filter="url(#soft)">31 ВС | 17:00 | СОБРАНИЕ</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="430" y1="1450" x2="650" y2="1450" stroke="white" stroke-width="2" opacity="0.7"/>
+  <text x="540" y="1510" class="m" fill="white" font-size="26" font-weight="800" letter-spacing="4" text-anchor="middle">СРЕДНИЙ ПР. В.О., 18Б</text>
+  <text x="540" y="1560" class="m" fill="white" font-size="22" font-weight="700" letter-spacing="6" text-anchor="middle" opacity="0.9">T.ME/SPBCHURCH_RU</text>
+</svg>

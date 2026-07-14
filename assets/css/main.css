@@ -2338,3 +2338,99 @@ a.sermon-item--link:hover .sermon-day { color: var(--clay-deep); }
 
   .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
 }
+
+
+/* === Homepage UX polish === */
+.home-section {
+  padding: 72px 0;
+}
+
+.home-section .section-head {
+  margin-bottom: 40px;
+}
+
+.first-visit {
+  background: var(--paper-warm);
+  border-top: 3px solid var(--clay);
+}
+
+.first-visit .section-aside {
+  border-left: 2px solid var(--clay);
+  padding-left: 20px;
+  font-size: 17px;
+}
+
+.home-section .community-grid {
+  grid-auto-rows: 230px;
+}
+
+.home-section .map-container iframe {
+  height: 360px;
+}
+
+/* Small editorial labels should remain readable, not merely decorative. */
+.utility,
+.hero-tag,
+.kicker,
+.hero-visual-top,
+.hero-visual-bottom .what,
+.sermon-thumb-meta,
+.sermon-info-meta,
+.cc-pin,
+.watch-cover-kicker,
+.watch-cover-link,
+.watch-cover-sub,
+.watch-cover-stat-label,
+.verse-cite-big {
+  letter-spacing: 0.1em;
+}
+
+.utility,
+.hero-tag,
+.kicker,
+.hero-visual-bottom .what,
+.cc-pin {
+  font-size: 12px;
+}
+
+.hero-visual-top,
+.sermon-thumb-meta,
+.sermon-info-meta,
+.watch-cover-kicker,
+.watch-cover-link,
+.watch-cover-sub,
+.watch-cover-stat-label {
+  font-size: 11px;
+}
+
+@media (max-width: 980px) {
+  .home-section {
+    padding: 64px 0;
+  }
+
+  .home-section .community-grid {
+    grid-auto-rows: 210px;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-section {
+    padding: 52px 0;
+  }
+
+  .home-section .section-head {
+    margin-bottom: 32px;
+  }
+
+  .first-visit .section-aside {
+    padding-left: 16px;
+  }
+
+  .home-section .community-grid {
+    grid-auto-rows: 190px;
+  }
+
+  .home-section .map-container iframe {
+    height: 320px;
+  }
+}

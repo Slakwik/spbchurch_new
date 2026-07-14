@@ -1,0 +1,68 @@
+---
+layout: default
+title: null
+description: "Церковь ЕХБ «Преображение» — евангельская церковь христиан-баптистов в Санкт-Петербурге"
+---
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="hero-subtitle">Христос Воскрес!</p>
+    <h1 class="hero-title">ПАСХА 2026</h1>
+    <p class="hero-verse">&laquo;Я есмь воскресение и жизнь; верующий в Меня, если и умрёт, оживёт&raquo;<br><span>Иоанна 11:25</span></p>
+    <div class="hero-actions">
+      <a href="/easter.html" class="btn btn-primary">Узнать больше</a>
+      <a href="/about.html" class="btn btn-outline">О церкви</a>
+      <a href="#visit" class="btn btn-outline">Посетить служение</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="container">
+    <div class="section-header">
+      <h2>Добро пожаловать</h2>
+      <p>Мы рады каждому гостю на наших богослужениях</p>
+    </div>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card-icon">&#128337;</div>
+        <h3>Время служений</h3>
+        <p>Каждое воскресенье<br><strong>17:00</strong></p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">&#128205;</div>
+        <h3>Адрес</h3>
+        <p>Санкт-Петербург<br><strong>Средний пр. В.О., 18Б</strong></p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">&#9993;</div>
+        <h3>Связаться</h3>
+        <p><a href="mailto:info@spbchurch.ru">info@spbchurch.ru</a><br><a href="https://t.me/spbchurch_ru" target="_blank">Telegram</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>О нашей церкви</h2>
+    </div>
+    <div class="about-preview">
+      <p>Церковь &laquo;Преображение&raquo; &mdash; это община верующих людей, объединённых верой в Иисуса Христа. Мы стремимся жить по Слову Божьему, служить друг другу и нести Евангелие людям вокруг нас.</p>
+      <a href="/about.html" class="link-arrow">Подробнее о церкви &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Как нас найти</h2>
+    </div>
+    <div class="map-container">
+      <iframe src="https://yandex.ru/map-widget/v1/2/saint-petersburg/house/sredniy_prospekt_vasilyevskogo_ostrova_18b/Z0kYdA9jTE0EQFtjfXV1dX5lbQ==/?ll=30.283582%2C59.944269&si=y1eg21v95xrznkma8utmzay740&utm_source=share&z=16.69" width="100%" height="400" frameborder="0" style="border-radius: 12px;"></iframe>
+    </div>
+  </div>
+</section>

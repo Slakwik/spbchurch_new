@@ -134,6 +134,9 @@ description: "Церковь ЕХБ «Преображение» — еванг�
 </section>
 
 {% if latest_stream %}
+{% assign latest_id = latest_stream.url | split: "/video/" | last | replace: "/", "" %}
+{% assign latest_thumb_path = "/assets/images/streams/" | append: latest_id | append: ".jpg" %}
+{% assign latest_thumb = site.static_files | where: "path", latest_thumb_path | first %}
 {% assign sd_parts = latest_stream.date | split: "-" %}
 {% assign sd_y = sd_parts[0] %}
 {% assign sd_m = sd_parts[1] %}
@@ -142,7 +145,10 @@ description: "Церковь ЕХБ «Преображение» — еванг�
 
 <section class="section home-section watch-section">
   <div class="container">
-    <a href="{{ latest_stream.url }}" target="_blank" rel="noopener noreferrer" class="watch-cover">
+    <a href="{{ latest_stream.url }}" target="_blank" rel="noopener noreferrer" class="watch-cover{% if latest_thumb %} watch-cover--photo{% endif %}">
+      {% if latest_thumb %}
+      <img class="watch-cover-img" src="{{ latest_thumb_path }}" alt="" width="640" height="360">
+      {% endif %}
       <div class="watch-cover-meta-top">
         <span class="watch-cover-kicker">Богослужение · последняя трансляция</span>
         <span class="watch-cover-link">Открыть на Rutube ↗</span>

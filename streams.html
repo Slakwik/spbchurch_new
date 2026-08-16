@@ -15,9 +15,39 @@ description: "Записи прямых трансляций богослуже�
 <section class="section">
   <div class="container">
 
-    <div class="video-grid">
-      {% assign streams_sorted = site.data.streams | sort: "date" | reverse %}
+    {% assign streams_sorted = site.data.streams | sort: "date" | reverse %}
+
+    <div class="video-grid video-grid--thumb">
       {% for stream in streams_sorted %}
+      {% assign vid_id = stream.url | split: "/video/" | last | replace: "/", "" %}
+      {% assign thumb_path = "/assets/images/streams/" | append: vid_id | append: ".jpg" %}
+      {% assign thumb = site.static_files | where: "path", thumb_path | first %}
+      {% if thumb %}
+      <a href="{{ stream.url }}" target="_blank" rel="noopener noreferrer" class="video-card video-card--thumb">
+        <div class="video-thumb">
+          <img src="{{ thumb_path }}" alt="" loading="lazy" width="640" height="360">
+          <span class="video-thumb-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+          <span class="video-thumb-duration">{{ stream.duration }}</span>
+        </div>
+        <div class="video-card-info">
+          <h3>{{ stream.title }}</h3>
+          <div class="video-card-meta">
+            <span>{{ stream.date | slice: 8, 2 }}.{{ stream.date | slice: 5, 2 }}.{{ stream.date | slice: 0, 4 }}</span>
+          </div>
+        </div>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="video-grid" style="margin-top: 28px;">
+      {% for stream in streams_sorted %}
+      {% assign vid_id = stream.url | split: "/video/" | last | replace: "/", "" %}
+      {% assign thumb_path = "/assets/images/streams/" | append: vid_id | append: ".jpg" %}
+      {% assign thumb = site.static_files | where: "path", thumb_path | first %}
+      {% unless thumb %}
       <a href="{{ stream.url }}" target="_blank" rel="noopener noreferrer" class="video-card">
         <div class="video-card-play">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
@@ -30,6 +60,7 @@ description: "Записи прямых трансляций богослуже�
           </div>
         </div>
       </a>
+      {% endunless %}
       {% endfor %}
     </div>
 

@@ -12,7 +12,7 @@ sitemap: false
   <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
   <title>Проповеди церкви «Преображение»</title>
   <googleplay:author>Caterina Kovaleva</googleplay:author>
-  <googleplay:image href="https://spbchurch.ru/Podcast/tf-church-logo.jpg"/>
+  <googleplay:image href="https://spbchurch.ru/Podcast/tf-church-logo_144.jpg"/>
   <language>ru</language>
   <itunes:author>Caterina Kovaleva</itunes:author>
   <link>https://spbchurch.ru</link>
@@ -25,13 +25,13 @@ sitemap: false
     <itunes:email>gromov.vn@gmail.com</itunes:email>
   </itunes:owner>
   <image>
-    <url>https://spbchurch.ru/Podcast/tf-church-logo.jpg</url>
+    <url>https://spbchurch.ru/Podcast/tf-church-logo_144.jpg</url>
     <title>Проповеди церкви «Преображение»</title>
     <link>https://spbchurch.ru</link>
-    <width>512</width>
-    <height>512</height>
+    <width>600</width>
+    <height>600</height>
   </image>
-  <itunes:image href="https://spbchurch.ru/Podcast/tf-church-logo.jpg" />
+  <itunes:image href="https://spbchurch.ru/Podcast/tf-church-logo_144.jpg" />
   <category>Christianity</category>
   <itunes:category text="Religion &amp; Spirituality">
     <itunes:category text="Christianity" />

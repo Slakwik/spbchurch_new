@@ -1,0 +1,60 @@
+---
+layout: none
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:googleplay="http://www.google.com/schemas/play-podcasts/1.0">
+<channel>
+  <atom:link rel="self" type="application/rss+xml" href="https://spbchurch.ru/Podcast/podcast.xml" />
+  <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+  <title>Проповеди церкви «Преображение»</title>
+  <googleplay:author>Caterina Kovaleva</googleplay:author>
+  <googleplay:image href="https://spbchurch.ru/Podcast/tf-church-logo.jpg"/>
+  <language>ru</language>
+  <itunes:author>Caterina Kovaleva</itunes:author>
+  <link>https://spbchurch.ru</link>
+  <description><![CDATA[Проповеди, читаемые в церкви «Преображение». Подробную информацию о церкви вы можете найти на нашем сайте https://spbchurch.ru]]></description>
+  <itunes:subtitle>Проповеди церкви «Преображение»</itunes:subtitle>
+  <itunes:summary>Проповеди церкви «Преображение»</itunes:summary>
+  <copyright>Церковь «Преображение»</copyright>
+  <itunes:owner>
+    <itunes:name>Церковь «Преображение»</itunes:name>
+    <itunes:email>gromov.vn@gmail.com</itunes:email>
+  </itunes:owner>
+  <image>
+    <url>https://spbchurch.ru/Podcast/tf-church-logo.jpg</url>
+    <title>Проповеди церкви «Преображение»</title>
+    <link>https://spbchurch.ru</link>
+    <width>512</width>
+    <height>512</height>
+  </image>
+  <itunes:image href="https://spbchurch.ru/Podcast/tf-church-logo.jpg" />
+  <category>Christianity</category>
+  <itunes:category text="Religion &amp; Spirituality">
+    <itunes:category text="Christianity" />
+  </itunes:category>
+  <itunes:keywords>Протестанты, Церковь, Санкт-Петербург, Христиане, Иисус</itunes:keywords>
+  <itunes:explicit>false</itunes:explicit>
+{% assign sermons_sorted = site.data.sermons | sort: "date" | reverse %}
+{% for item in sermons_sorted %}
+  <item>
+    <title>{{ item.title | xml_escape }}</title>
+    <itunes:author>{{ item.speaker | xml_escape }}</itunes:author>
+    <description><![CDATA[{% if item.description and item.description != blank %}{{ item.description }}{% else %}{{ item.title }}. {{ item.speaker }}{% endif %}]]></description>
+    <itunes:subtitle>{{ item.title | xml_escape }}</itunes:subtitle>
+    <itunes:summary><![CDATA[{% if item.description and item.description != blank %}{{ item.description }}{% else %}{{ item.title }}. {{ item.speaker }}{% endif %}]]></itunes:summary>
+    <enclosure url="{{ item.audio }}" type="audio/mpeg" length="0" />
+    <guid isPermaLink="true">{{ item.audio }}</guid>
+    <pubDate>{{ item.date | date_to_rfc822 }}</pubDate>
+    <link>https://spbchurch.ru/sermon.html?id={{ item.id }}</link>
+    <category>Christianity</category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:duration>{{ item.duration }}</itunes:duration>
+    <itunes:keywords>Протестанты, Церковь, Санкт-Петербург, Христиане, Иисус</itunes:keywords>
+  </item>
+{% endfor %}
+</channel>
+</rss>
